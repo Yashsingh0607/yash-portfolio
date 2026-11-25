@@ -98,7 +98,7 @@ export const coding = {
   intro: "Problem solving is a discipline I keep sharpening, mostly in Java.",
   solved: "1000+ problems solved across platforms",
   platforms: [
-    { name: "Codeforces", figure: "1430", detail: "rating", href: "https://codeforces.com/profile/yashvardhansingh" },
+    { name: "Codeforces", figure: "1236", detail: "rating", href: "https://codeforces.com/profile/yashvardhansingh" },
     { name: "CodeChef", figure: "1421", detail: "rating", href: "https://www.codechef.com/users/Yashsingh0607" },
     { name: "LeetCode", figure: "1583", detail: "contest rating", href: "https://leetcode.com/u/Yashvardhansingh234679/" },
   ],

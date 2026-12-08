@@ -1,37 +1,15 @@
-import { nav } from "../data/portfolio";
-import Reveal from "./Extras/Reveal";
-
-const romans = ["I", "II", "III", "IV", "V", "VI"];
-const taglines = {
-  about: "Who I am",
-  projects: "What I've built",
-  skills: "What I work with",
-  coding: "How I train",
-  certificates: "What I've earned",
-  contact: "Let's talk",
-};
-
-// One shared wrapper keeps every section's spacing and heading column identical,
-// so sections can't drift into each other.
-export default function Section({ id, title, children }) {
-  const index = nav.findIndex((item) => item.id === id) + 1;
-  const numeral = romans[index - 1] ?? "";
-  const tagline = taglines[id] ?? "";
-
+// A page section as a text panel over the 3D world. The camera flies to scene number `stop`
+// (see STATIONS in lib/room.js) when this panel passes the middle of the screen.
+export default function Section({ id, stop, side = "left", num, title, intro, children }) {
   return (
-    <section id={id} className="scroll-mt-[72px] border-t border-line py-20 md:py-28">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-12 md:px-10">
-        <header className="md:sticky md:top-28 md:self-start">
-          <p className="flex items-center gap-3">
-            <span className="font-display text-xl font-semibold tracking-[0.2em] text-gold">{numeral}</span>
-            <span className="h-px w-8 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
-            <span className="font-display text-xl italic text-mute">{tagline}</span>
-          </p>
-          <h2 className="mt-4 font-display text-5xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl">
-            {title}
-          </h2>
-        </header>
-        <Reveal className="min-w-0">{children}</Reveal>
+    <section id={id} data-stop={stop} className="relative z-10 scroll-mt-16 px-6 py-14 md:px-12 md:py-24">
+      <div className="mx-auto max-w-[88rem]">
+        <div className="stop-panel" data-side={side}>
+          {num && <p className="mb-3 font-mono text-sm text-ice">/ {num}</p>}
+          <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">{title}</h2>
+          {intro && <p className="mt-4 max-w-[56ch] text-lg text-bone-dim">{intro}</p>}
+          <div className="mt-10">{children}</div>
+        </div>
       </div>
     </section>
   );

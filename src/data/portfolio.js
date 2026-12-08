@@ -13,9 +13,12 @@ export const links = {
   github: "https://github.com/Yashsingh0607",
   linkedin: "https://www.linkedin.com/in/yash-vardhan-singh-49a6903b0",
   codolio: "https://codolio.com/profile/yash_singh",
+  // Change this if your repo is named differently.
+  adaptiveMusic: "https://github.com/Yashsingh0607/AdaptiveMusic",
 };
 
 export const nav = [
+  { id: "play", label: "Play" },
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -26,7 +29,7 @@ export const nav = [
 
 export const highlights = [
   { value: "1000+", label: "Problems solved" },
-  { value: "2", label: "Projects built" },
+  { value: "3", label: "Projects built" },
   { value: "4", label: "NPTEL certificates" },
   { value: "SIH '26", label: "Team lead" },
 ];
@@ -40,10 +43,26 @@ export const journey = [
   { when: "2026", title: "Led a team at Smart India Hackathon", detail: "Smart India Hackathon 2026." },
   { when: "Jul–Oct 2026", title: "Introduction to Machine Learning", detail: "NPTEL, IIT Madras." },
   { when: "Sep 2026", title: "Built ResolveAI", detail: "A Next.js support-ticket dashboard with an AI copilot." },
+  { when: "Now", title: "Building AdaptiveMusic", detail: "A Python recommender that adapts its queue to live listener feedback." },
   { when: "Now", title: "Always learning something new", detail: "Sharpening DSA, going deeper into security and full-stack, and shaping the next build." },
 ];
 
 export const projects = [
+  {
+    name: "AdaptiveMusic",
+    date: "In progress, Milestone 1",
+    summary: "A music recommender that adapts its queue to live listener feedback.",
+    description:
+      "A Python modular monolith. A deterministic catalog of 200 synthetic tracks feeds a content-based ranker. Session state tracks live taste shifts separately from any long-term profile, and weighted feedback signals (like, complete, neutral skip, early skip, dislike) update it. Each queue position can be explained through its similarity, exploration and diversity penalty, with artist cooldowns. An offline simulation compares it with a non-adaptive baseline on mid-session mood shifts without rewarding the target mood.",
+    stack: ["Python", "FastAPI", "pytest", "ruff"],
+    features: [
+      { icon: "brain", text: "Session taste updated by weighted feedback" },
+      { icon: "workflow", text: "Explainable queue: similarity, exploration, diversity" },
+      { icon: "shield", text: "Honest offline evaluation against a baseline" },
+      { icon: "chat", text: "REST API for sessions, queue and feedback" },
+    ],
+    source: links.adaptiveMusic,
+  },
   {
     name: "ResolveAI",
     date: "September 2026",
@@ -78,7 +97,7 @@ export const projects = [
 
 export const skills = [
   { group: "Languages", items: ["Java", "Python", "SQL", "TypeScript", "JavaScript"] },
-  { group: "Web", items: ["Next.js", "React", "Tailwind CSS", "React Hooks", "REST APIs"] },
+  { group: "Web", items: ["Next.js", "React", "Tailwind CSS", "React Hooks", "REST APIs", "FastAPI"] },
   {
     group: "Core CS",
     items: [
@@ -109,4 +128,43 @@ export const certificates = [
   { title: "Data Structure and Algorithms using Java", issuer: "NPTEL, IIT Kharagpur", term: "Jul–Oct 2025", image: "/certificates/dsa.png", pdf: "/certificates/dsa.pdf" },
   { title: "Cryptography and Network Security", issuer: "NPTEL, IIT Kharagpur", term: "Jan–Apr 2026", note: "Elite", image: "/certificates/crypto.png", pdf: "/certificates/crypto.pdf" },
   { title: "Introduction to Machine Learning", issuer: "NPTEL, IIT Madras", term: "Jul–Oct 2026", image: "/certificates/introtoml.png", pdf: "/certificates/introtoml.pdf" },
+];
+
+// Chapters for the scroll story. Edit the words here.
+export const chapters = [
+  {
+    year: "2024",
+    label: "The start",
+    entries: [
+      { when: "2024", title: "Began B.Tech in Information Technology", detail: "GL Bajaj Institute of Technology and Management, Greater Noida." },
+    ],
+  },
+  {
+    year: "2025",
+    label: "Learning the foundations",
+    entries: [
+      { when: "Jan to Apr 2025", title: "Programming in Java", detail: "NPTEL, IIT Kharagpur. Elite certificate." },
+      { when: "Jul to Oct 2025", title: "Data Structures and Algorithms using Java", detail: "NPTEL, IIT Kharagpur." },
+    ],
+  },
+  {
+    year: "2026",
+    label: "Building things",
+    entries: [
+      { when: "Jan to Apr", title: "Cryptography and Network Security", detail: "NPTEL, IIT Kharagpur. Elite certificate." },
+      { when: "March", title: "Built Secure File Encrypter", detail: "A Java command-line tool using AES-CBC and PBKDF2." },
+      { when: "2026", title: "Led a team at Smart India Hackathon", detail: "Smart India Hackathon 2026." },
+      { when: "Jul to Oct", title: "Introduction to Machine Learning", detail: "NPTEL, IIT Madras." },
+      { when: "September", title: "Built ResolveAI", detail: "A Next.js support-ticket dashboard with an AI copilot." },
+    ],
+  },
+  {
+    year: "Now",
+    label: "Still going",
+    entries: [
+      { when: "In progress", title: "Building AdaptiveMusic", detail: "A Python recommender that adapts its queue to live listener feedback." },
+      { when: "Always", title: "Sharpening DSA", detail: "Over 1000 problems solved, mostly in Java." },
+      { when: "Next", title: "Open the computer", detail: "Scroll on. Everything else I have made is further down the line." },
+    ],
+  },
 ];
